@@ -52,6 +52,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
 
   // Form Tambah Penerima
   const [eName, setEName] = useState('');
+  const [ePosition, setEPosition] = useState('');
   const [eSite, setESite] = useState('');
   const [eContact, setEContact] = useState('');
 
@@ -69,6 +70,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
   // Modal Edit Penerima
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
   const [eeName, setEeName] = useState('');
+  const [eePosition, setEePosition] = useState('');
   const [eeSite, setEeSite] = useState('');
   const [eeContact, setEeContact] = useState('');
 
@@ -271,11 +273,13 @@ export const MasterView: React.FC<MasterViewProps> = ({
         method: 'POST',
         body: JSON.stringify({
           name: cleanName,
+          position: ePosition.trim(),
           department: eSite,
           contact: cleanContact,
         }),
       });
       setEName('');
+      setEPosition('');
       setESite('');
       setEContact('');
       await onRefresh();
@@ -288,6 +292,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
   const openEditEmployee = (emp: Employee) => {
     setEditingEmployee(emp);
     setEeName(emp.name);
+    setEePosition(emp.position || '');
     setEeSite(emp.department || '');
     setEeContact(emp.contact || '');
   };
@@ -315,6 +320,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
         method: 'PUT',
         body: JSON.stringify({
           name: cleanName,
+          position: eePosition.trim(),
           department: eeSite,
           contact: cleanContact,
         }),
@@ -360,11 +366,13 @@ export const MasterView: React.FC<MasterViewProps> = ({
         });
         return;
       }
-      const bodyRows = rows.slice(1).map((r) => ({
-        name: r[0] || '',
-        department: r[1] || '',
-        contact: r[2] || '',
-      }));
+      const header = rows[0].map((h) => h.toUpperCase());
+      const hasPositionCol = header.some((h) => h.includes('JABATAN') || h.includes('POSITION'));
+      const bodyRows = rows.slice(1).map((r) =>
+        hasPositionCol || r.length >= 4
+          ? { name: r[0] || '', position: r[1] || '', department: r[2] || '', contact: r[3] || '' }
+          : { name: r[0] || '', position: '', department: r[1] || '', contact: r[2] || '' }
+      );
       const res = await apiFetch<{ added: number }>('/api/employees/import', {
         method: 'POST',
         body: JSON.stringify({ rows: bodyRows }),
@@ -471,6 +479,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
     (e) =>
       !search ||
       e.name.toLowerCase().includes(search.toLowerCase()) ||
+      (e.position || '').toLowerCase().includes(search.toLowerCase()) ||
       e.department.toLowerCase().includes(search.toLowerCase()) ||
       e.contact.toLowerCase().includes(search.toLowerCase())
   );
@@ -742,8 +751,8 @@ export const MasterView: React.FC<MasterViewProps> = ({
                   onClick={() =>
                     downloadCSV(
                       'master-penerima.csv',
-                      ['Nama', 'Site', 'Kontak'],
-                      employees.map((e) => [e.name, e.department, e.contact])
+                      ['Nama', 'Jabatan', 'Site', 'Kontak'],
+                      employees.map((e) => [e.name, e.position || '', e.department, e.contact])
                     )
                   }
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-200 transition-colors"
@@ -753,7 +762,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
                 </button>
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               <div>
                 <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
                   Nama <span className="text-rose-500">*</span>
@@ -762,6 +771,17 @@ export const MasterView: React.FC<MasterViewProps> = ({
                   value={eName}
                   onChange={(e) => setEName(e.target.value)}
                   placeholder="Nama lengkap penerima"
+                  className="w-full rounded-xl ui-input px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  Jabatan
+                </label>
+                <input
+                  value={ePosition}
+                  onChange={(e) => setEPosition(e.target.value)}
+                  placeholder="Contoh: Warehouse Asset Officer"
                   className="w-full rounded-xl ui-input px-3 py-2 text-xs"
                 />
               </div>
@@ -805,7 +825,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Cari nama, site, atau kontak..."
+                  placeholder="Cari nama, jabatan, site, atau kontak..."
                   className="w-full rounded-xl ui-input pl-9 pr-3 py-2 text-xs"
                 />
               </div>
@@ -822,6 +842,11 @@ export const MasterView: React.FC<MasterViewProps> = ({
                     <div className="font-medium text-sm text-slate-900 dark:text-white truncate">
                       {emp.name}
                     </div>
+                    {emp.position && (
+                      <div className="text-xs text-[#1F4EAA] dark:text-sky-300 truncate mt-0.5">
+                        {emp.position}
+                      </div>
+                    )}
                     <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       {[emp.department, emp.contact].filter(Boolean).join(' · ') || '-'}
                     </div>
@@ -854,6 +879,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
                 <thead>
                   <tr className="bg-[#1F4EAA] text-white text-left text-xs">
                     <th className="py-2.5 px-3 rounded-tl-lg">Nama</th>
+                    <th className="py-2.5 px-3">Jabatan</th>
                     <th className="py-2.5 px-3">Site</th>
                     <th className="py-2.5 px-3">Kontak</th>
                     <th className="py-2.5 px-3 rounded-tr-lg text-right w-28">Aksi</th>
@@ -864,6 +890,9 @@ export const MasterView: React.FC<MasterViewProps> = ({
                     <tr key={emp.id} className="hover:bg-[#1F4EAA]/5 dark:hover:bg-white/5 transition-colors">
                       <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white">
                         {emp.name}
+                      </td>
+                      <td className="py-2.5 px-3 text-xs text-slate-600 dark:text-slate-300">
+                        {emp.position || '-'}
                       </td>
                       <td className="py-2.5 px-3 text-xs text-slate-600 dark:text-slate-300">
                         {emp.department || '-'}
@@ -895,7 +924,7 @@ export const MasterView: React.FC<MasterViewProps> = ({
                   ))}
                   {filteredEmployees.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                      <td colSpan={5} className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
                         Tidak ada penerima yang sesuai dengan pencarian.
                       </td>
                     </tr>
@@ -1109,6 +1138,17 @@ export const MasterView: React.FC<MasterViewProps> = ({
                 <input
                   value={eeName}
                   onChange={(e) => setEeName(e.target.value)}
+                  className="w-full rounded-xl ui-input px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  Jabatan
+                </label>
+                <input
+                  value={eePosition}
+                  onChange={(e) => setEePosition(e.target.value)}
+                  placeholder="Contoh: Warehouse Asset Officer"
                   className="w-full rounded-xl ui-input px-3 py-2 text-sm"
                 />
               </div>

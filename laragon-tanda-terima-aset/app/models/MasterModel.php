@@ -75,6 +75,7 @@ class MasterModel
     {
         $pdo = Database::getConnection();
         $name = trim((string)($d['name'] ?? ''));
+        $position = trim((string)($d['position'] ?? ''));
         $department = trim((string)($d['department'] ?? ''));
         $contact = trim((string)($d['contact'] ?? ''));
 
@@ -86,11 +87,11 @@ class MasterModel
         }
 
         if ($id) {
-            $stmt = $pdo->prepare('UPDATE employees SET name = ?, department = ?, contact = ? WHERE id = ?');
-            $stmt->execute([$name, $department, $contact, $id]);
+            $stmt = $pdo->prepare('UPDATE employees SET name = ?, position = ?, department = ?, contact = ? WHERE id = ?');
+            $stmt->execute([$name, $position, $department, $contact, $id]);
         } else {
             $stmt = $pdo->prepare('INSERT INTO employees (nik, name, position, department, contact) VALUES (?, ?, ?, ?, ?)');
-            $stmt->execute([trim((string)($d['nik'] ?? '')), $name, trim((string)($d['position'] ?? '')), $department, $contact]);
+            $stmt->execute([trim((string)($d['nik'] ?? '')), $name, $position, $department, $contact]);
         }
     }
 

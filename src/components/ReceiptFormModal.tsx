@@ -362,7 +362,7 @@ export const ReceiptFormModal: React.FC<ReceiptFormModalProps> = ({
     ...employees.map((emp) => ({
       value: String(emp.id),
       label: emp.name,
-      sublabel: [emp.department, emp.contact].filter(Boolean).join(' · ') || undefined,
+      sublabel: [emp.position, emp.department, emp.contact].filter(Boolean).join(' · ') || undefined,
       icon: <UserCheck className="w-3.5 h-3.5" />,
     })),
     {
@@ -674,6 +674,17 @@ export const ReceiptFormModal: React.FC<ReceiptFormModalProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
+                        Jabatan (Opsional)
+                      </label>
+                      <input
+                        value={receiverPos}
+                        onChange={(e) => setReceiverPos(e.target.value)}
+                        placeholder="Jabatan penerima"
+                        className="w-full rounded-xl ui-input px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
                         Site (Opsional)
                       </label>
                       <CustomSelect
@@ -684,17 +695,17 @@ export const ReceiptFormModal: React.FC<ReceiptFormModalProps> = ({
                         searchable
                       />
                     </div>
-                    <div>
-                      <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
-                        Kontak (Opsional)
-                      </label>
-                      <input
-                        value={receiverContact}
-                        onChange={(e) => setReceiverContact(e.target.value)}
-                        placeholder="08xx..."
-                        className="w-full rounded-xl ui-input px-3 py-2 text-sm"
-                      />
-                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">
+                      Kontak (Opsional)
+                    </label>
+                    <input
+                      value={receiverContact}
+                      onChange={(e) => setReceiverContact(e.target.value)}
+                      placeholder="08xx..."
+                      className="w-full rounded-xl ui-input px-3 py-2 text-sm"
+                    />
                   </div>
                 </>
               )}

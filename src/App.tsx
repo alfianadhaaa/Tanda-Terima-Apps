@@ -536,9 +536,12 @@ export default function App() {
             }`}
           >
             {sidebarCollapsed ? (
-              <span className="font-display font-extrabold text-xl tracking-tight text-[#1F4EAA] animate-pop-in">
-                b
-              </span>
+              <img
+                src="/assets/img/logo-mark.png"
+                alt="Logo"
+                className="h-7 w-7 object-contain animate-pop-in"
+                referrerPolicy="no-referrer"
+              />
             ) : (
               <img
                 src={settings?.logo_url || '/assets/img/logo.png'}

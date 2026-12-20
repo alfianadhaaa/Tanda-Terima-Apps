@@ -171,8 +171,10 @@ $qrPayload = buildReceiptQrPayload($receipt);
       <?php endforeach; ?>
     </div>
 
-    <div style="margin-top:12px;font-size:8px;color:#64748B;text-align:center;border-top:1px dashed #CBD5E1;padding-top:5px;">
-      QR Code pada dokumen ini memuat rincian barang resmi yang dicetak secara lokal.
+    <div class="paper-footer" style="<?= $paper === 'a4' ? 'margin-top:auto;padding-top:18px;' : 'margin-top:12px;' ?>">
+      <div style="font-size:8px;color:#64748B;text-align:center;border-top:1px dashed #CBD5E1;padding-top:5px;">
+        QR Code pada dokumen ini memuat rincian barang resmi yang dicetak secara lokal.
+      </div>
     </div>
   </div>
 

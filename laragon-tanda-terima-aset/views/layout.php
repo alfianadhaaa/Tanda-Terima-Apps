@@ -31,7 +31,7 @@ $requireLogin = SettingModel::getBool('require_login', true);
 
     <div class="brand-box">
       <img class="brand-full" src="<?= e($logoUrl) ?>" alt="Logo">
-      <span class="brand-mini">B</span>
+      <img class="brand-mini" src="assets/img/logo-mark.png" alt="Logo">
     </div>
     <div class="brand-caption">Tanda Terima Aset</div>
 

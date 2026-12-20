@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $editId = !empty($_POST['edit_id']) ? (int)$_POST['edit_id'] : null;
             MasterModel::saveEmployee([
                 'name' => $_POST['name'] ?? '',
+                'position' => $_POST['position'] ?? '',
                 'department' => $_POST['department'] ?? '',
                 'contact' => $_POST['contact'] ?? '',
             ], $editId);
@@ -47,7 +48,7 @@ ob_start();
 <div class="page-header">
   <div>
     <h1 class="page-title">Master Penerima</h1>
-    <p class="page-sub">Kelola tambah, ubah, dan hapus data penerima (Nama, Site, Kontak) serta daftar Site.</p>
+    <p class="page-sub">Kelola tambah, ubah, dan hapus data penerima (Nama, Jabatan, Site, Kontak) serta daftar Site.</p>
   </div>
   <div style="display:flex;gap:8px;">
     <a class="btn btn-sm <?= $tab==='employees'?'btn-primary':'btn-ghost' ?>" href="index.php?page=employees">Penerima</a>
@@ -65,6 +66,10 @@ ob_start();
     <div class="form-group">
       <label class="form-label">Nama *</label>
       <input class="form-control" name="name" value="<?= e($editingEmp['name'] ?? '') ?>" placeholder="Nama penerima">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Jabatan</label>
+      <input class="form-control" name="position" value="<?= e($editingEmp['position'] ?? '') ?>" placeholder="Contoh: Warehouse Asset Officer">
     </div>
     <div class="form-group">
       <label class="form-label">Site</label>
@@ -93,11 +98,12 @@ ob_start();
 
 <div class="glass-card" style="overflow-x:auto;">
   <table class="data-table">
-    <thead><tr><th>Nama</th><th>Site</th><th>Kontak</th><th style="text-align:right;width:150px;">Aksi</th></tr></thead>
+    <thead><tr><th>Nama</th><th>Jabatan</th><th>Site</th><th>Kontak</th><th style="text-align:right;width:150px;">Aksi</th></tr></thead>
     <tbody>
       <?php foreach ($employees as $emp): ?>
         <tr>
           <td><strong><?= e($emp['name']) ?></strong></td>
+          <td><?= e($emp['position'] ?: '-') ?></td>
           <td><?= e($emp['department'] ?: '-') ?></td>
           <td class="mono"><?= e($emp['contact'] ?: '-') ?></td>
           <td style="text-align:right;white-space:nowrap;">

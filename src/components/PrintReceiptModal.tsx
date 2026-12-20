@@ -140,7 +140,13 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
       {/* Lembar Dokumen Putih Formal */}
       <div className="py-6 px-4 print:p-0">
         <div
-          className={`print-sheet relative mx-auto bg-white text-slate-900 shadow-2xl ${sheetWidthClass} ${
+          className={`print-sheet relative mx-auto bg-white text-slate-900 shadow-2xl flex flex-col ${sheetWidthClass} ${
+            paper === 'A4'
+              ? orientation === 'portrait'
+                ? 'min-h-[276mm]'
+                : 'min-h-[189mm]'
+              : ''
+          } ${
             isCompact ? 'p-[7mm] text-[8.5px] leading-tight' : 'p-[9mm] text-[9.5px] leading-snug'
           }`}
         >
@@ -401,11 +407,13 @@ export const PrintReceiptModal: React.FC<PrintReceiptModalProps> = ({
           </div>
 
           {/* Footer Dokumen */}
-          <div className="mt-4 pt-1.5 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2 text-[8px] text-slate-500">
-            <span>{settings.footer_text}</span>
-            <span className="font-mono">
-              {receipt.document_number} · Dicetak: {formatDateTimeID(new Date().toISOString())}
-            </span>
+          <div className={paper === 'A4' ? 'mt-auto pt-6' : 'mt-4'}>
+            <div className="pt-1.5 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2 text-[8px] text-slate-500">
+              <span>{settings.footer_text}</span>
+              <span className="font-mono">
+                {receipt.document_number} · Dicetak: {formatDateTimeID(new Date().toISOString())}
+              </span>
+            </div>
           </div>
         </div>
       </div>
