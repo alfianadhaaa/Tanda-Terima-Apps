@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --brand-primary: #1F4EAA;
+    --brand-primary-hover: #2A61CC;
+    --brand-primary-dark: #14357A;
+    --accent-violet: #6C47FF;
+    --accent-pink: #FF2D8E;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Latar Tema Terang — Bersih & Modern */
+.app-backdrop {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(31, 78, 170, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(108, 71, 255, 0.06) 0%, transparent 45%),
+    linear-gradient(145deg, #F5F8FC 0%, #EDF2F9 52%, #F8FAFE 100%);
+  color: #0F172A;
+}
+
+/* Latar Tema Gelap — Deep Obsidian Navy */
+.dark .app-backdrop {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(31, 78, 170, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 92% 44%, rgba(108, 71, 255, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(31, 78, 170, 0.18) 0%, transparent 46%),
+    linear-gradient(145deg, #040814 0%, #071229 52%, #0B0E24 100%);
+  color: #E2E8F0;
+}
+
+/* Grid Micro-Texture Halus */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Panel Kaca & Bento Card (Single-Elevation) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(31, 78, 170, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(10, 19, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -16px rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-subtle {
+  background: rgba(241, 245, 249, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-panel-subtle {
+  background: rgba(14, 26, 56, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Input Kontrol Adaptif */
+.ui-input {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.ui-input:focus {
+  outline: none;
+  border-color: #1F4EAA;
+  box-shadow: 0 0 0 3px rgba(31, 78, 170, 0.14);
+}
+.dark .ui-input {
+  background-color: rgba(5, 11, 24, 0.72);
+  border-color: rgba(255, 255, 255, 0.13);
+  color: #F8FAFC;
+}
+.dark .ui-input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+/* Staggered Entrance & Micro-interactions (Compositor-Only) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-enter-d1 {
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both;
+}
+.animate-enter-d2 {
+  animation: fadeSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+.animate-enter-d3 {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
+}
+
+/* Animasi Sidebar Minimize Spring & Unik */
+.sidebar-shell {
+  transition: width 460ms cubic-bezier(0.34, 1.28, 0.64, 1),
+    padding 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms ease;
+  will-change: width;
+}
+
+.sidebar-toggle-btn {
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 250ms ease;
+}
+.sidebar-toggle-btn:hover {
+  box-shadow: 0 0 0 4px rgba(31, 78, 170, 0.18), 0 6px 16px -4px rgba(31, 78, 170, 0.35);
+}
+
+.sidebar-logo-frame {
+  transition: height 420ms cubic-bezier(0.34, 1.28, 0.64, 1),
+    padding 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 380ms cubic-bezier(0.34, 1.28, 0.64, 1),
+    transform 420ms cubic-bezier(0.34, 1.28, 0.64, 1);
+}
+
+.sidebar-nav-item {
+  position: relative;
+  transition: background-color 200ms ease,
+    color 200ms ease,
+    padding 380ms cubic-bezier(0.34, 1.28, 0.64, 1),
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
+}
+.sidebar-nav-item:active {
+  transform: scale(0.97);
+}
+
+.sidebar-label {
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.34, 1.28, 0.64, 1),
+    max-width 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-shell[data-collapsed='true'] .sidebar-label {
+  opacity: 0;
+  transform: translateX(-10px) scale(0.94);
+  max-width: 0;
+  pointer-events: none;
+}
+.sidebar-shell[data-collapsed='false'] .sidebar-label {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  max-width: 180px;
+}
+
+/* Stagger urutan muncul/hilang tiap menu */
+.sidebar-nav-item:nth-child(1) .sidebar-label { transition-delay: 20ms; }
+.sidebar-nav-item:nth-child(2) .sidebar-label { transition-delay: 55ms; }
+.sidebar-nav-item:nth-child(3) .sidebar-label { transition-delay: 90ms; }
+.sidebar-nav-item:nth-child(4) .sidebar-label { transition-delay: 125ms; }
+.sidebar-shell[data-collapsed='true'] .sidebar-nav-item .sidebar-label {
+  transition-delay: 0ms;
+}
+
+/* Floating Tooltip saat sidebar diciutkan */
+.sidebar-tooltip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-8px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 60;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sidebar-shell[data-collapsed='true'] .sidebar-nav-item:hover .sidebar-tooltip,
+.sidebar-shell[data-collapsed='true'] .sidebar-nav-item:focus-visible .sidebar-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-d1,
+  .animate-enter-d2,
+  .animate-enter-d3,
+  .animate-fade-in,
+  .animate-pop-in {
+    animation: none !important;
+  }
+  .sidebar-shell,
+  .sidebar-toggle-btn,
+  .sidebar-logo-frame,
+  .sidebar-nav-item,
+  .sidebar-label,
+  .sidebar-tooltip {
+    transition: none !important;
+  }
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 78, 170, 0.7);
+}
+
+/* Dokumen Cetak Putih Formal & Hemat Tinta */
+.print-sheet {
+  background: #ffffff;
+  color: #111827;
+  font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+}
+
+.print-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.print-sheet thead {
+  display: table-header-group;
+}
+
+.print-sheet tr,
+.signature-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

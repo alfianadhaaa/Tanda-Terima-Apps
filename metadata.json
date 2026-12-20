@@ -1,0 +1,6 @@
+{
+  "name": "Tanda Terima Aset",
+  "description": "Aplikasi pencatatan serah terima, peminjaman, pengembalian, dan cetak tanda terima aset kantor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
